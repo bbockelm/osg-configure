@@ -9,6 +9,7 @@ from osg_configure.modules.exceptions import SettingError
 
 BATCH_SYSTEMS_CASE_MAP = {
     'condor': 'Condor',
+    'kubernetes': 'Kubernetes',
     'lsf': 'LSF',
     'pbs': 'PBS',
     'sge': 'SGE',

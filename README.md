@@ -241,6 +241,20 @@ This section is contained in `/etc/osg/config.d/20-condor.ini` which is provided
 | condor\_config    | String                    | This should be set to be path where the condor\_config file is located. If this is set to a blank variable, DEFAULT or UNAVAILABLE, the `osg-configure` script will try to get this from the CONDOR\_CONFIG environment variable if available otherwise it will use `/etc/condor/condor_config`, the default for the RPM installation. |
 
 
+### 20-kubernetes.ini / [Kubernetes] section ###
+
+This section describes the parameters for a Kubernetes jobmanager if it's being used in the current CE installation:
+the CE runs each job as a pod through the Kubernetes GAHP (`GridResource = "batch kubernetes"`).
+There is no local batch system for `osg-configure` to configure; the cluster, namespace, and pod image are set in the HTCondor-CE configuration.
+If Kubernetes is not being used, the `enabled` setting should be set to `False`.
+
+This section is contained in `/etc/osg/config.d/20-kubernetes.ini` which is provided by the `osg-configure-kubernetes` RPM.
+
+| Option          | Values Accepted           | Explanation                                                            |
+|-----------------|---------------------------|------------------------------------------------------------------------|
+| **enabled**     | `True`, `False`, `Ignore` | This indicates whether the Kubernetes jobmanager is being used or not. |
+
+
 ### 20-lsf.ini / [LSF] section ###
 
 This section describes the parameters for a LSF jobmanager if it's being used in the current CE installation. If LSF is not being used, the `enabled` setting should be set to `False`.
@@ -510,7 +524,7 @@ You can also use `--resource` and `--resource-group` on the command line to spec
 instead.
 
 In addition, you need to specify at least one batch system.
-The recognized batch systems are "Condor", "LSF", "PBS", "SGE", and "SLURM".
+The recognized batch systems are "Condor", "Kubernetes", "LSF", "PBS", "SGE", and "SLURM".
 You can specify available batch systems in one of three ways:
 
 1.  Have a batch system section (one of the `20-*.ini` files) with the attribute `enabled=True`, e.g.
@@ -556,6 +570,6 @@ Invocation
 - `--batch-systems BATCH_SYSTEMS_LIST`
 
   A comma-separated list of batch systems used by the resource.
-  Recognized batch systems are: `Condor`, `LSF`, `PBS`, `SGE`, and `SLURM`.
+  Recognized batch systems are: `Condor`, `Kubernetes`, `LSF`, `PBS`, `SGE`, and `SLURM`.
   Equivalent to enabling the batch system sections in the
   `20-*.ini` files, or, if using BOSCO, setting `batch` in the `BOSCO` section.

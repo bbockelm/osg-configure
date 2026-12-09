@@ -184,7 +184,8 @@ class TestConfigFile(unittest.TestCase):
         config_dirs = [get_test_config('config-ce-pbs.d'),
                        get_test_config('config-ce-condor.d'),
                        get_test_config('config-ce-lsf.d'),
-                       get_test_config('config-ce-sge.d')]
+                       get_test_config('config-ce-sge.d'),
+                       get_test_config('config-ce-kubernetes.d')]
         for directory in config_dirs:
             config = configfile.read_config_files(config_directory=directory)
             self.assertTrue(configfile.jobmanager_enabled(config),

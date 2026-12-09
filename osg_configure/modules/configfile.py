@@ -161,7 +161,7 @@ def jobmanager_enabled(configuration):
     configuration -- ConfigParser object to check
     """
 
-    jobmanagers = ['PBS', 'Condor', 'SGE', 'LSF', 'SLURM', 'BOSCO']
+    jobmanagers = ['PBS', 'Condor', 'SGE', 'LSF', 'SLURM', 'BOSCO', 'Kubernetes']
     for jobmanager in jobmanagers:
         if (configuration.has_section(jobmanager) and
                 configuration.has_option(jobmanager, 'enabled') and
